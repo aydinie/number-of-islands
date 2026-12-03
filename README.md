@@ -1,28 +1,18 @@
 # Number of Islands
 
-`'1'` = land, `'0'` = water. Count separate islands.
+Eshgham look, we made a code that solves the game of "number of islands". it sees a table of numbers that is made of either `'1'` or `'0'`.
+
+`'1'` = land, `'0'` = water.
+
+an example of a table:
+
+                 |1|1|0|0|0|
+                 |1|1|0|0|0|
+                 |0|0|1|0|0|
+                 |0|0|0|1|1|
+
+in this table there are 3 groups of 1's so that means there is 3 islands in this test. our code counts this and gives us the resault `'3'`.
 They connect only up/down/left/right. Diagonal does not count.
-
----
-
-## The idea
-
-1. Look at every cell, top-left to bottom-right.
-2. Found a `'1'`? That is a new island. Counter +1. Then call `dfs` to turn that whole island into `'0'`.
-3. Because each island becomes `'0'`, it is never counted twice.
-
----
-
-## The 3 parts
-
-**countIslands** = the loops. Fires `dfs` once per island, returns the counter.
-
-**dfs(grid, r, c)** =
-- out of the grid? stop.
-- cell is not `'1'` (water or already sunk)? stop.
-- otherwise: set cell to `'0'`, then repeat on up, down, left, right.
-
-**copy + gridToString** = just for printing. `dfs` destroys the grid, so we copy it first to show the original shape.
 
 ---
 
@@ -39,18 +29,7 @@ They connect only up/down/left/right. Diagonal does not count.
 
 ---
 
-## Run it
-
-```
-javac -encoding UTF-8 Islands.java
-java Islands
-```
-
-Output: `3, 0, 1, 3, 3, 3`
-
----
-
-## If asked
+## If teacher asked
 
 - **Why `'0'`?** Marks it as seen. No extra visited array needed.
 - **Why no diagonal?** Only 4 `dfs` calls, not 8.

@@ -6,7 +6,7 @@
  * Expected output: 3, 0, 1, 3, 3, 3
  */
 
-// Needed for Arrays.toString.
+// Needed for Arrays.toString. //
 import java.util.Arrays;
 
 // All code in Java must be inside a class.
